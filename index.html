@@ -233,7 +233,7 @@ function next(){if(!locked)return;if(i<total-1){i++;turn=(turn+1)%2;render()}els
 function finish(){stop();$('progress').style.width='100%';let a=players[0],b=players[1],win=a.score===b.score?'تعادل!':a.score>b.score?a.name:b.name;$('winner').textContent=win;$('finishmsg').textContent=a.score===b.score?'نتيجتكم متعادلة، تحتاجون جولة فاصلة!':'مبروك '+win+'! أبدعتوا في الإجابات الغلط.';$('final').innerHTML=[...players].sort((x,y)=>y.score-x.score).map((p,j)=>`<div class="result"><span>${j===0?'🏆 ':''}${esc(p.name)}</span><b>${ar(p.score)} نقطة</b></div>`).join('');screen('finish')}
 $('start').onclick=start;$('wrong').onclick=()=>answer(true);$('right').onclick=()=>answer(false);$('next').onclick=next;$('quit').onclick=()=>{if(confirm('إنهاء اللعبة وعرض النتيجة الحالية؟'))finish()};
 $('again').onclick=()=>{players.forEach(p=>p.score=0);turn=0;i=0;deck=mix(qs).slice(0,total);screen('game');render()};$('home').onclick=()=>{stop();screen('setup')};$('help').onclick=()=>$('modal').classList.add('on');$('close').onclick=()=>$('modal').classList.remove('on');
-const VALID_CODES=['ABDULLAH2026','LAMMAH2026','LAMMAH-001','LAMMAH-002','LAMMAH-003','LAMMAH-004','LAMMAH-005'];
+const VALID_CODES=['2026','1001','1002','1003','1004','1005'];
 if(localStorage.getItem('lammah_unlocked')==='1')$('gate').classList.remove('on');
 function tryUnlock(){const v=$('codeInput').value.trim().toUpperCase();if(VALID_CODES.includes(v)){localStorage.setItem('lammah_unlocked','1');$('gate').classList.remove('on');$('codeErr').textContent=''}else{$('codeErr').textContent='كود التفعيل غير صحيح، حاول مرة أخرى.'}}
 $('unlockBtn').onclick=tryUnlock;$('codeInput').onkeydown=e=>{if(e.key==='Enter')tryUnlock()};
